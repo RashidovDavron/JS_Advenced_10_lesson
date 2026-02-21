@@ -32,9 +32,10 @@ const setUsers = async () => {
                     <td>${user.company.name}</td>
                     <td >
                         <div class="d-flex h-100 align-items-center">
-                             <button class="btn btn-dark p-1 me-1">
+                        <button class="btn btn-dark p-1 me-1" 
+                                onClick='editUser(${JSON.stringify(user)})'>
                             <i class="fa fa-edit" aria-hidden="true"></i>
-                       </button>
+                        </button>
                         <button class="btn btn-danger p-1" onClick="deleteUsers(${user.id})">
                             <i class="fa fa-trash " aria-hidden="true"></i>
                         </button>
@@ -70,21 +71,57 @@ const myModal = new bootstrap.Modal('#exampleModal', {
 
 const postUser = async () => {
     try {
-        const res = await axios.post("https://jsonplaceholder.typicode.com/users",
-            {
-                name: fullName.value,
-                email: email.value + "gmail.com",
-                website: website.value,
-            });
+
+        if (editingUserId) {
+            // UPDATE
+            await axios.put(
+                `https://jsonplaceholder.typicode.com/users/${editingUserId}`,
+                {
+                    name: fullName.value,
+                    email: email.value + "@gmail.com",
+                    website: website.value,
+                }
+            );
+
+            alert("User muvaffaqiyatli yangilandi");
+            editingUserId = null;
+
+        } else {
+            // CREATE
+            await axios.post(
+                "https://jsonplaceholder.typicode.com/users",
+                {
+                    name: fullName.value,
+                    email: email.value + "@gmail.com",
+                    website: website.value,
+                }
+            );
+
+            alert("User muvaffaqiyatli qo'shildi");
+        }
 
         fullName.value = "";
         email.value = "";
         website.value = "";
-        alert("Muvofaqiyatli qo'shildi")
+
+        document.getElementById("exampleModalLabel").innerText = "Add new user";
+
         setUsers();
         myModal.hide();
 
     } catch (error) {
-
+        console.log(error);
     }
+}
+
+const editUser = (user) => {
+    editingUserId = user.id;
+
+    fullName.value = user.name;
+    email.value = user.email.replace("@gmail.com", "");
+    website.value = user.website;
+
+    document.getElementById("exampleModalLabel").innerText = "Edit user";
+
+    myModal.show();
 }
