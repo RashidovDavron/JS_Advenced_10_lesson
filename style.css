@@ -53,4 +53,18 @@ aside .menu li:hover a, aside .menu li.active a {
 #rightSide main table a {
   text-decoration: none;
   color: rgb(51, 48, 48);
+}
+
+.photo-card img {
+  height: 200px;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+.photo-card {
+  transition: 0.3s;
+}
+
+.photo-card:hover {
+  transform: translateY(-5px);
 }/*# sourceMappingURL=style.css.map */

@@ -72,3 +72,17 @@ aside {
         }
     }
 }
+
+
+.photo-card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.photo-card {
+    transition: 0.3s;
+}
+
+.photo-card:hover {
+    transform: translateY(-5px);
+}
